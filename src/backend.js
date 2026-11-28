@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { sampleMentors, defaultSettings } from './data'
+import { demonstrationMentors } from './demonstrationMentors'
 const url=import.meta.env.VITE_SUPABASE_URL
 const key=import.meta.env.VITE_SUPABASE_ANON_KEY
 export const isLive=!!(url&&key&&!url.includes('YOUR_PROJECT')&&!key.includes('YOUR_SUPABASE'))
@@ -13,13 +14,13 @@ const sorted=a=>[...a].sort((x,y)=>String(x.full_name).localeCompare(String(y.fu
 export const backend={
   async getSettings(){if(!isLive)return read().settings;const r=unwrap(await supabase.from('site_settings').select('*').eq('id',1).maybeSingle());return {...defaultSettings,...r}},
   async setSettings(data){if(!isLive)return mutate(s=>s.settings={...s.settings,...data});return unwrap(await supabase.from('site_settings').update(data).eq('id',1).select().single())},
-  async getMentors(){if(!isLive)return sorted(read().mentors.filter(m=>m.status==='approved'));return sorted(unwrap(await supabase.from('volunteer_profiles').select('*').eq('status','approved').order('full_name')))},
-  async getMentor(id){if(!isLive)return read().mentors.find(m=>m.id===id&&m.status==='approved')||null;return unwrap(await supabase.from('volunteer_profiles').select('*').eq('id',id).eq('status','approved').maybeSingle())},
+  async getMentors(){const existing=!isLive?read().mentors.filter(m=>m.status==='approved'):unwrap(await supabase.from('volunteer_profiles').select('*').eq('status','approved').order('full_name'));return sorted([...existing,...demonstrationMentors])},
+  async getMentor(id){const example=demonstrationMentors.find(m=>m.id===id);if(example)return example;if(!isLive)return read().mentors.find(m=>m.id===id&&m.status==='approved')||null;return unwrap(await supabase.from('volunteer_profiles').select('*').eq('id',id).eq('status','approved').maybeSingle())},
   async getMyProfile(id){if(!isLive)return null;return unwrap(await supabase.from('volunteer_profiles').select('*').eq('id',id).maybeSingle())},
   async getMyDocument(id){if(!isLive)return null;return unwrap(await supabase.from('volunteer_documents').select('*').eq('user_id',id).maybeSingle())},
   async saveMyProfile(id,data){if(!isLive)return mutate(s=>{const m={...data,id:id||`demo-${crypto.randomUUID()}`,status:'pending',avatar_url:''};s.mentors.push(m);return m});return unwrap(await supabase.from('volunteer_profiles').upsert({...data,id,status:'pending'},{onConflict:'id'}).select().single())},
   async getRole(id){if(!isLive)return 'admin';const r=unwrap(await supabase.from('user_roles').select('role').eq('user_id',id).maybeSingle());return r?.role||'volunteer'},
-  async submitRequest(data){if(!isLive)return mutate(s=>{const r={...data,id:`demo-req-${crypto.randomUUID()}`,status:'pending',created_at:new Date().toISOString(),admin_notes:''};s.requests.unshift(r);return r});unwrap(await supabase.from('mentorship_requests').insert(data));return true},
+  async submitRequest(data){if(demonstrationMentors.some(m=>m.id===data.mentor_id))throw Error('Demonstration profiles cannot receive mentorship requests. Please select a verified volunteer.');if(!isLive)return mutate(s=>{const r={...data,id:`demo-req-${crypto.randomUUID()}`,status:'pending',created_at:new Date().toISOString(),admin_notes:''};s.requests.unshift(r);return r});unwrap(await supabase.from('mentorship_requests').insert(data));return true},
   async adminMentors(){if(!isLive)return sorted(read().mentors);return sorted(unwrap(await supabase.from('volunteer_profiles').select('*').order('created_at',{ascending:false})))},
   async adminRequests(){if(!isLive)return read().requests;return unwrap(await supabase.from('mentorship_requests').select('*, volunteer_profiles(full_name)').order('created_at',{ascending:false}))},
   async adminSetMentor(id,updates){if(!isLive)return mutate(s=>Object.assign(s.mentors.find(m=>m.id===id),updates));return unwrap(await supabase.from('volunteer_profiles').update(updates).eq('id',id).select().single())},
