@@ -1,10 +1,10 @@
 // Display-only example mentors. These are fictional and have no Supabase accounts,
 // approval records, screening, contact details, or ability to receive requests.
-// The "-d" suffix identifies each demonstration profile as requested.
+// "E Profile" is used as the short label for fictional examples.
 export const demonstrationMentors = [
   {
     "id": "demonstration-mentor-1",
-    "full_name": "Maya Patel-d",
+    "full_name": "Maya Patel",
     "major": "Public Health",
     "year": "Junior",
     "bio": "I enjoy helping students feel more confident about science and figuring out their next step after high school.",
@@ -24,7 +24,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-2",
-    "full_name": "Daniel Kim-d",
+    "full_name": "Daniel Kim",
     "major": "Computer Science",
     "year": "Sophomore",
     "bio": "I like making coding and math less stressful. You don't need to know everything to get started.",
@@ -44,7 +44,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-3",
-    "full_name": "Aaliyah Brooks-d",
+    "full_name": "Aaliyah Brooks",
     "major": "Psychology",
     "year": "Senior",
     "bio": "I remember how overwhelming college planning felt. I like sharing simple advice about applications and staying organized.",
@@ -64,7 +64,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-4",
-    "full_name": "Mateo Rivera-d",
+    "full_name": "Mateo Rivera",
     "major": "Mechanical Engineering",
     "year": "Junior",
     "bio": "I love problem solving and showing how math connects to things we use every day.",
@@ -84,7 +84,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-5",
-    "full_name": "Grace Chen-d",
+    "full_name": "Grace Chen",
     "major": "Finance",
     "year": "Senior",
     "bio": "Money questions should not be embarrassing. I enjoy explaining budgets, scholarships and choosing a college path.",
@@ -104,7 +104,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-6",
-    "full_name": "Elijah Thompson-d",
+    "full_name": "Elijah Thompson",
     "major": "History",
     "year": "Junior",
     "bio": "History is about asking good questions. I'm happy to help with writing, research and making sense of big events.",
@@ -124,7 +124,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-7",
-    "full_name": "Isabella Flores-d",
+    "full_name": "Isabella Flores",
     "major": "Nursing",
     "year": "Sophomore",
     "bio": "Science takes practice, not perfection. I'd like to help students plan their study time and explore healthcare careers.",
@@ -144,7 +144,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-8",
-    "full_name": "Noah Williams-d",
+    "full_name": "Noah Williams",
     "major": "English",
     "year": "Senior",
     "bio": "Writing is easier when someone listens to your idea first. I can help organize papers and explore creative projects.",
@@ -164,7 +164,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-9",
-    "full_name": "Zara Ahmed-d",
+    "full_name": "Zara Ahmed",
     "major": "Architecture",
     "year": "Junior",
     "bio": "I like combining art and problem solving. I would enjoy sharing how portfolios and creative majors work.",
@@ -184,7 +184,7 @@ export const demonstrationMentors = [
   },
   {
     "id": "demonstration-mentor-10",
-    "full_name": "Lucas Bennett-d",
+    "full_name": "Lucas Bennett",
     "major": "Economics",
     "year": "Sophomore",
     "bio": "I'm interested in how everyday decisions connect to economics. I can also share tips for studying and choosing classes.",
